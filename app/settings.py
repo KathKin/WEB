@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'Photo_studios',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [

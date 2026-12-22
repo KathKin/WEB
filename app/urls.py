@@ -17,6 +17,27 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from Photo_studios.api import (
+    StudioViewSet,
+    StudioHallViewSet,
+    EquipmentViewSet,
+    BookingViewSet,
+    ProfileViewSet
+)
+
+router = DefaultRouter()
+
+router.register("studios", StudioViewSet, basename="studios")
+router.register("halls", StudioHallViewSet, basename="halls")
+router.register("equipment", EquipmentViewSet, basename="equipment")
+router.register("bookings", BookingViewSet, basename="bookings")
+router.register("profiles", ProfileViewSet, basename="profiles")
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
 ]
